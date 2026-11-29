@@ -91,7 +91,7 @@
   "Thunderfall"
  ],
  "skill_values": {
-  "_about": "Silver value per learned skill, as listed by grumpygreen.cricket/horse-money/ (published 2021-03-16, last updated 2021-06-29; read 2026-11-29; 'S: Front Kick' there = 'S: Fore Chop'). That page uses them in a fan-made horse price formula (Elynixi's): the sum of the learned skills' values x 0.3 x tier is added to the price. Checked against in-game Horse Market prices in Nov 2026 (one T6, nine T8s): that formula doesn't match them (17% too high to 48% too low; refitting its two parts still leaves errors up to about 7%), so these values are not the game's current ones, or not used that way. Caveats: the page may predate later changes to horse prices (its admin says the details have likely changed since the T1-8 price improvements), and the formula is stated there as an approximation. Skills not on the page (later skills, e.g. Mighty Leap) have no value here: unknown, not 0.",
+  "_about": "Silver value per learned skill, as listed by grumpygreen.cricket/horse-money/ (published 2021-03-16, last updated 2021-06-29; read 2026-11-29; 'S: Front Kick' there = 'S: Fore Chop'). The fan-made formula on that page doesn't match current prices, but these values are still the base of the game's skill values: measured in Nov 2026 on about 50 T8 prices (Horse Market listings, stable sales and Imperial Deliveries of horses whose skills were all known, including single-skill level-ups and skill swaps), a learned skill adds value x 0.3 x tier x 1.1 x t8_multiplier to the price, with the multiplier in `t8_multiplier` (1 to 5, measured one by one for the 20 Horse Market skills; T8 only: other tiers not checked). The whole T8 price, every horse within 20 silver (coursers within about 650): price = ((base + per_level x min(level, 30)) x breeds + sum of skill values) x (2.7 if the horse has the full courser set, else 1). base and per_level: male 112,266,000 and 8,981,280, female x1.2 (134,719,200 and 10,777,536); special types multiply both (x5, x7.5 or x10), not the skills. breeds = 1 - (1 - left / max) x 0.25 (max: 1 female, 2 male, 3 for the 3-breed special types); a horse whose breed count was reset ('non réinit.') showed 0.15 less (two horses). Levels above 30 add nothing. Selling to the stable keeper or by Imperial Delivery pays exactly half the price. Skills not on the page (later skills, e.g. Mighty Leap) have no value here: unknown, not 0.",
   "source": "https://grumpygreen.cricket/horse-money/",
   "values": {
    "Hind Kick": 4350,
@@ -123,6 +123,28 @@
    "Wings of Freedom": 21937500,
    "Earth of Protection": 21937500,
    "Dark Sprint": 21937500
+  },
+  "t8_multiplier": {
+   "Hind Kick": 1,
+   "Fore Chop": 1,
+   "Drift": 2.5,
+   "Sprint": 2.5,
+   "Start Accel": 1,
+   "High Jump": 5,
+   "Quick Stop": 5,
+   "Instant Accel": 3,
+   "Charge": 2,
+   "Sideways": 2.5,
+   "Quick Back": 5,
+   "Streak Leap": 5,
+   "Roar": 3,
+   "Caution": 1,
+   "Quick Ride": 5,
+   "S: Hind Kick": 5,
+   "S: Fore Chop": 5,
+   "S: Instant Accel": 1.5,
+   "S: Sideways": 1.8,
+   "Two-seater": 1
   }
  },
  "horses": {

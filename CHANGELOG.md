@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-11-29
+- Data: `skill_values` gets `t8_multiplier` (the measured factor per skill, 1 to 5) and a new description: the T8 Horse Market price formula, measured in Nov 2026 on about 50 T8 prices (every horse within 20 silver, coursers within about 650), replaces the caveat that the fan-site formula doesn't match. Still not used by the tools. Test: the multipliers cover the 20 Horse Market skills.
 - Data: `skill_values` in `data/horse_skills.json`: a silver value for 29 skills, from grumpygreen.cricket/horse-money/ (2021; used there by a fan-made horse price formula), with the source and caveats (possibly older than later price changes; the formula doesn't match Nov 2026 Horse Market prices). Not used by the tools yet. Test: its names are known skills.
 - Branches: `main` (finished tools), `<tool>-test` (validated version of a tool in development, for early testing), `<tool>-wip` (work in progress); the tests each needs in `CONTRIBUTING.md` rule 1, the conventions in its new Branches section. The horse tool moves from `horse-skills-wip` to `horses-wip` / `horses-test`.
 - Tests split per sub-project: `tests/test_prices.py`, `test_items.py`, `test_horses.py` (the checks as they were), each with a `COVERS` list of the files it tests and a `GROUP`; shared helpers in `tests/_harness.py`.

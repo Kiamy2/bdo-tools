@@ -459,10 +459,12 @@ market = ["Ruade", "Cabrade", "Dérapage", "Sprint", "Accélérer", "Saut haut",
 r = H.skill_resolver(d)
 print(len(o) == len(set(o)) == len(fr) and set(o) == set(fr) and [fr[x] for x in o[:29]] == market
       and r("Ailes du vent") == "Wings of Wind" and r("ailes de liberte") == "Wings of Freedom"
-      and set(d["skill_values"]["values"]) <= set(fr) and all(v > 0 for v in d["skill_values"]["values"].values()))
+      and set(d["skill_values"]["values"]) <= set(fr) and all(v > 0 for v in d["skill_values"]["values"].values())
+      and set(d["skill_values"]["t8_multiplier"]) <= set(d["skill_values"]["values"]) and len(d["skill_values"]["t8_multiplier"]) == 20
+      and all(k in (1, 1.5, 1.8, 2, 2.5, 3, 5) for k in d["skill_values"]["t8_multiplier"].values()))
 """)
     check("data: skill_order lists every skill once; its first 29 are the in-game Horse Market filter order (French); "
-          "skill_values names only known skills",
+          "skill_values names only known skills; t8_multiplier covers the 20 Horse Market skills",
           code17 == 0 and out17.strip() == "True", out17)
     code9, out9 = run("-c", """
 import sys; sys.path.insert(0, ".")
