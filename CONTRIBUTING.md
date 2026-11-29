@@ -12,9 +12,9 @@ These tools are mostly run by AI agents and read in chat, so **compact, reliable
 ## Rules
 
 1. **Test before every push**, and only then (the full suite takes about 11 min, so don't run it to check a setup):
-   - a change to code or data (anything but docs): `python3 -I tests/run_all.py` must print `ALL OK`;
-   - a docs-only change (`.md` files only): `python3 -I tests/run_all.py --quick` (under a minute; skips the horse optimizer and fast-engine checks) must print `ALL OK`;
-   - to check that the tools work on a new setup: `--quick` too.
+   - a change to code or data (anything but `.md` files): `python3 -I tests/run_all.py` must print `ALL OK`;
+   - a docs-only change (`.md` files only): no tests (no test or tool reads them);
+   - to check that the tools work on a new setup: `python3 -I tests/run_all.py --quick` (under a minute; skips the horse optimizer and fast-engine checks).
    Add a check for every new tool or option.
 2. **Keep `bdo/` backwards compatible.** Tools import it. If an interface must change, update every caller in the same commit.
 3. **Compact default output:** only what most users need, and extra data behind options (`--details`). Tab-separated tables, one row per item.

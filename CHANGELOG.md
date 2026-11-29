@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-11-29
-- Tests: `tests/run_all.py --quick` (under a minute): skips the horse optimizer checks (runs with `--optimize`) and the fast-engine block, says how many were skipped, prints whether the fast engine is installed. For docs-only pushes and setup checks; code and data changes still need the full suite (about 11 min). `CONTRIBUTING.md` rule 1 and `AGENTS.md` updated.
+- Tests: `tests/run_all.py --quick` (under a minute): skips the horse optimizer checks (runs with `--optimize`) and the fast-engine block, says how many were skipped, prints whether the fast engine is installed. For setup checks; code and data changes still need the full suite (about 11 min), docs-only changes need no tests. `CONTRIBUTING.md` rule 1 and `AGENTS.md` updated.
 
 ## 2026-11-28
 - `--identify SKILL=PCT ...` (with `--training`): a simulator reading compared with every horse in the data file; lists the matches (exit 1 without one).
