@@ -9,9 +9,21 @@ These tools are mostly run by AI agents and read in chat, so **compact, reliable
 - `docs/<tool>.md`: usage for each tool. `docs/data-sources.md`: APIs, quirks, research.
 - `tests/test_<sub-project>.py`: the regression tests of one sub-project (`COVERS`: the files they test; `GROUP`: files of one group run one after the other, groups in parallel). `tests/_harness.py`: shared helpers. `tests/run_all.py` runs them (rule 1).
 
+## Branches
+
+- **`main`:** finished, presentable tools: what users get by default. A tool goes into it only when the repo owner says it is ready, by merging its `<tool>-test` (a pull request). Merges into `main` can need conflict resolution; tests before and after (rule 1).
+- **`<tool>-test`:** the latest validated version of a tool in development, for early testing and feedback. It only moves forward (fast-forward) to commits of `<tool>-wip`, after the tests (rule 1): after each passing run, or when someone needs the latest version for a test.
+- **`<tool>-wip`:** work in progress, pushed any time to keep it; it may be broken.
+- A tool gets its pair from `main` when its development starts; the pair is deleted once the tool is in `main` and finished. Tools not in development have none. `<tool>` is its test file's name (`tests/test_<tool>.py`), e.g. `horses-wip`, `horses-test`.
+- **Keeping up with `main`:** when `main` has moved, whoever works on a tool merges `main` into its `<tool>-wip` at a convenient point (not in the middle of a change). If it merges with no conflicts and the tests pass, keep it. Otherwise run `git merge --abort` (the branch is back as it was), agree with the repo owner when to do it, and note it. It must be done before the tool's merge into `main`. Don't merge into a branch someone else is pushing to.
+- Never force-push or rewrite a pushed branch. Before deleting a branch, check that its commits are in another branch (`git merge-base --is-ancestor`).
+
 ## Rules
 
-1. **Test before every push, and only then:** `python3 -I tests/run_all.py --changed` must end with `ALL OK`. It runs only the test files the changes since the branch's last push need (`--dry-run`: which ones and why): none for docs, or for `.py` changes that leave the code unchanged once comments and docstrings are ignored. Before merging a branch into `main`, or when unsure, run every test file (no option). Either takes a few minutes at most (under 10).
+1. **Tests, by branch** (see Branches; `tests/run_all.py --dry-run` with the same options says which test files would run, and why; any run takes a few minutes at most, under 10):
+   - `<tool>-wip`: none needed. Push any time, to keep the work.
+   - `<tool>-test`: before moving it forward, `python3 -I tests/run_all.py --changed origin/<tool>-test` must end with `ALL OK`. That tests every change since the last validated version: none for docs, or for `.py` changes that leave the code unchanged once comments and docstrings are ignored.
+   - `main`: before merging a tool into it, and again on `main` after the merge, `python3 -I tests/run_all.py` (every test file) must end with `ALL OK`: the merged code was never tested together.
    - To check that the tools work on a new setup: `--quick` (about a minute; skips the slow checks), not a full run.
    - Add a check for every new tool or option, in its sub-project's test file. A new sub-project gets its own `tests/test_<name>.py` with `COVERS` and `GROUP` (a file no `COVERS` list names makes `--changed` run everything).
    - Keep each check's runs as small as what it reads allows: tiny counts (`--precision`) for checks that read only the output's format; enough simulated horses for checks that compare numbers, sized to their tolerance.

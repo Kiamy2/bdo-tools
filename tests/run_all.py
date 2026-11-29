@@ -89,7 +89,7 @@ def select_changed(files, ref):
             ref = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}").strip()
         except RuntimeError:
             sys.exit("run_all.py --changed: this branch has no upstream; give a reference, e.g. "
-                     "--changed origin/horse-skills-wip")
+                     "--changed origin/<tool>-test")
     changed = set(git("diff", "--name-only", ref).split()) | set(git("ls-files", "--others", "--exclude-standard").split())
     pick, why = set(), []
     for path in sorted(changed):

@@ -4,6 +4,6 @@
 
 **Guiding a player through a horse's leveling** with `horse_skills.py`: read `docs/horse_skills_guide.md` (what to ask, the commands, the rules to state at each level-up, and how to report the numbers reliably).
 
-**Changing the code:** follow `CONTRIBUTING.md`. Above all: before any push, `python3 -I tests/run_all.py --changed` must end with `ALL OK` (it runs only the tests the changes need; rule 1); to check a setup, use `--quick`; keep `bdo/` backwards compatible, keep default output compact, and check licenses before porting code.
+**Changing the code:** follow `CONTRIBUTING.md`. Above all: work on a tool goes to its `<tool>-wip` branch, its tested state to `<tool>-test`, finished tools to `main` (only when the repo owner says so); the tests each branch needs are in rule 1; to check a setup, use `--quick`; keep `bdo/` backwards compatible, keep default output compact, and check licenses before porting code.
 
 **Debugging data issues:** read `docs/data-sources.md` (API quirks, frequent temporary Arsha errors, other sources).
