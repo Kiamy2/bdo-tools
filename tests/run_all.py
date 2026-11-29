@@ -24,6 +24,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -126,9 +127,7 @@ def main():
         i = args.index("--changed")
         ref = args[i + 1] if i + 1 < len(args) and not args[i + 1].startswith("--") else None
         names, ref, why = select_changed(files, ref)
-        header = f"# --changed (since {ref}):\n" + "\n".join("#   " + w for w in why)
-        if not why:
-            header += "\n#   no changes"
+        header = f"# --changed (since {ref}):\n" + "\n".join("#   " + w for w in why or ["no changes"])
     print(header + ("\n# --quick: slow checks skipped" if quick else ""))
     print("# test files: " + (", ".join(names) if names else "none"), flush=True)
     if "--dry-run" in args:
@@ -141,9 +140,10 @@ def main():
 
     def run_group(group):
         for n in group:
+            t = time.time()
             p = subprocess.run([sys.executable, "-I", files[n]["path"]] + (["--quick"] if quick else []), cwd=ROOT,
                                capture_output=True, text=True, encoding="utf-8")
-            results[n] = (p.returncode, p.stdout + p.stderr)
+            results[n] = (p.returncode, p.stdout + p.stderr, time.time() - t)
 
     groups = {}
     for n in names:
@@ -155,8 +155,8 @@ def main():
         t.join()
     failed = []
     for n in names:
-        code, out = results[n]
-        print(f"\n## {n}\n" + out.rstrip())
+        code, out, secs = results[n]
+        print(f"\n## {n} ({secs:.0f} s)\n" + out.rstrip())
         if code != 0 or not out.rstrip().endswith("ALL OK"):
             failed.append(n)
     print("\nALL OK" if not failed else f"\nFAILED: {', '.join(failed)}")

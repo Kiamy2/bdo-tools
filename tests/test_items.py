@@ -8,7 +8,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _harness import QUICK, check, finish, run  # noqa: E402,F401
+from _harness import QUICK, ROOT, check, finish, run  # noqa: E402,F401
 
 # Files whose changes need this test file (tests/run_all.py --changed); prefixes end with '/'.
 COVERS = ['items.py', 'bdo/__init__.py', 'bdo/items.py', 'bdo/net.py']
