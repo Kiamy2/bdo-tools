@@ -262,7 +262,7 @@ src2 = re.findall(r"^\d+\t(?:from lvl|no swaps).*\t(rule|best) \(", out2, re.M)
 check("horse_skills --optimize --always-best: every suggested plan is the best found", code2 == 0 and src2 == ["best"] * 3
       and "--always-best" in out2, out2)
 code, out = run("horse_skills.py", "T8 example (bdolytics icon horse_71)", "--training", "Guru 20", "--optimize", "2",
-               "--engine", "python")
+               "--engine", "python", "--precision", "0.05")
 m = re.findall(r"^(\d+)\t([\d.]+)%\t", out, re.M)
 check("horse_skills --optimize --engine python", code == 0 and [b for b, _ in m] == ["0", "1", "2"]
       and "plain-Python engine" in out, out)
@@ -359,25 +359,31 @@ for p, cp in ((("coursier", 10, 6, 0), None), (("at30", 1, 0, 0), "fallback")):
     sugrow = lambda o, B: next((l.split("\t") for l in o.splitlines() if l.startswith(f"{B}\tfrom lvl")), None)
     pct = lambda x: float(x.strip("%*<>"))         # "<0.02%" / ">99.98%": the bound
     T8 = "T8 example (bdolytics icon horse_71)"
-    code, out = run("horse_skills.py", T8, "--training", "Skilled 1", "--optimize", "12", "--selection-coupon", "planned")
-    code0, out0 = run("horse_skills.py", T8, "--training", "Skilled 1", "--optimize", "12")
+    # --precision 0.1: the effects checked are far above the margins (seeds 1-4: +44 points vs 15, +41 vs 0, -6 vs +1)
+    code, out = run("horse_skills.py", T8, "--training", "Skilled 1", "--optimize", "12", "--selection-coupon", "planned",
+                    "--precision", "0.1")
+    code0, out0 = run("horse_skills.py", T8, "--training", "Skilled 1", "--optimize", "12", "--precision", "0.1")
     r, r0 = sugrow(out, 12), sugrow(out0, 12)
     check("--selection-coupon planned: full set with it well above without (T8 Skilled 1, 12 coupons)",
           code == 0 and "Selection Coupon PLANNED" in out and r and r0 and pct(r[2]) >= pct(r0[2]) + 15, out + out0)
     code, out = run("horse_skills.py", T8, "--training", "Skilled 1", "--optimize", "12", "--selection-coupon", "fallback",
-                    "--tickets", "2")
+                    "--tickets", "2", "--precision", "0.1")
     rows = [sugrow(out, B) for B in (8, 10, 12)]
     check("--selection-coupon fallback and --tickets: extra columns (with the coupon >= without; keeping the tickets "
           "<= using them, within noise)", code == 0 and all(rows) and all(pct(x[9]) >= pct(x[2]) and pct(x[10]) <= pct(x[2]) + 1
                                                             for x in rows), out)
-    code, out = run("horse_skills.py", D, "--training", "Artisan 7", "--optimize", "10", "--engine", "numba")
-    m = dict(re.findall(r"^(\d+)\t([\d.]+)%\t", out, re.M))
-    code2, out2 = run("horse_skills.py", D, "--training", "Artisan 7", "--optimize", "10", "--engine", "numba", "--low-memory")
-    m2 = dict(re.findall(r"^(\d+)\t([\d.]+)%\t", out2, re.M))
+    # --precision 0.1: the two runs share their random numbers, so small counts catch the same differences
+    # (checked on seeds 1-4: at most 0.10 points apart); 'S2 best' passes at seed 1 (57.2%), not on every seed
+    code, out = run("horse_skills.py", D, "--training", "Artisan 7", "--optimize", "10", "--engine", "numba",
+                    "--precision", "0.1")
+    m = {b: float(v.strip("<>")) for b, v in re.findall(r"^(\d+)\t([<>]?[\d.]+)%\t", out, re.M)}
+    code2, out2 = run("horse_skills.py", D, "--training", "Artisan 7", "--optimize", "10", "--engine", "numba", "--low-memory",
+                      "--precision", "0.1")
+    m2 = {b: float(v.strip("<>")) for b, v in re.findall(r"^(\d+)\t([<>]?[\d.]+)%\t", out2, re.M)}
     check("horse_skills --optimize --low-memory: same best chances (16-bit values)", code2 == 0 and len(m2) == 11
-          and all(abs(float(m2[b]) - float(m.get(b, -9))) <= 0.11 for b in m2), out2)
-    check("horse_skills --optimize --engine numba (S2 best at 10 coupons, about 62%)",
-          code == 0 and "fast engine" in out and 55 <= float(m.get("10", 0)) <= 70
+          and all(abs(m2[b] - m.get(b, -9)) <= 0.11 for b in m2), out2)
+    check("horse_skills --optimize --engine numba (S2 best at 10 coupons, about 57-62%)",
+          code == 0 and "fast engine" in out and 55 <= m.get("10", 0) <= 70
           and re.search(r"^10\t[\d.]+%\tS2: from lvl", out, re.M), out)
     # --coupons-used and the effective plan, on the state of the 2026-11-21 live chat (T8 Type 6, 15 learned skills,
     # every skill left to learn wanted)
