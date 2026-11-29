@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-29
+- Tests: `tests/run_all.py --quick` (under a minute): skips the horse optimizer checks (runs with `--optimize`) and the fast-engine block, says how many were skipped, prints whether the fast engine is installed. For docs-only pushes and setup checks; code and data changes still need the full suite (about 11 min). `CONTRIBUTING.md` rule 1 and `AGENTS.md` updated.
+
 ## 2026-11-28
 - `--identify SKILL=PCT ...` (with `--training`): a simulator reading compared with every horse in the data file; lists the matches (exit 1 without one).
 - `--compare FILE` (with `--optimize N`, fast engine): one summary row per horse of a CSV file (horse, level, learned; optional name, points, tickets, innate): the best plan by `--prefer`, full set, stuck, coupons used on average with its standard error, median, at most 1/2/3/5/10; sorted by that criterion.

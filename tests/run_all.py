@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Regression tests for every tool (live API calls). Run before every push:
+"""Regression tests for every tool (live API calls).
 
-    python3 -I tests/run_all.py
+    python3 -I tests/run_all.py           # full suite: before pushing a code or data change (about 11 min)
+    python3 -I tests/run_all.py --quick   # quick checks: before pushing a docs-only change, or to check a setup works
 
+--quick skips the horse optimizer and fast-engine checks (every run with --optimize, and the horses_fast block)
+and says how many it skipped; it keeps the live price / item checks and the offline horse checks.
 Prints one line per check and 'ALL OK' at the end; exit code 1 if anything failed.
-Expect ~1-2 min (Arsha retries can make it slower; the horse optimizer checks take ~45 s with numba).
 """
 import os
 import re
@@ -12,16 +14,28 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+QUICK = "--quick" in sys.argv[1:]
 failures = 0
+skipped = 0
+_skip_next = False
 
 
 def run(*args):
+    global _skip_next
+    if QUICK and "--optimize" in args:  # the slow part of the suite
+        _skip_next = True
+        return None, ""
     p = subprocess.run([sys.executable, "-I", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=600)
     return p.returncode, p.stdout + p.stderr
 
 
 def check(name, cond, out=""):
-    global failures
+    global failures, skipped, _skip_next
+    if _skip_next:
+        _skip_next = False
+        skipped += 1
+        print("skip " + name + " (--quick)")
+        return
     print(("ok   " if cond else "FAIL ") + name)
     if not cond:
         failures += 1
@@ -254,7 +268,11 @@ check("horse_skills --optimize --engine python", code == 0 and [b for b, _ in m]
       and "plain-Python engine" in out, out)
 # fast engine (needs numba; skipped otherwise): same model as the plain-Python one, so the same chances within noise
 code, out = run("-c", "import sys; sys.path.insert(0, '.'); import bdo.horses_fast as F; print(F.available())")
-if out.strip() == "True":
+FAST = out.strip() == "True"
+print("fast engine (numba): " + ("available" if FAST else "not installed (optional)"))
+if FAST and QUICK:
+    print("skip horses_fast checks (--quick)")
+elif FAST:
     code, out = run("-c", """
 import math, sys
 sys.path.insert(0, ".")
@@ -758,5 +776,8 @@ check("horse_skills --innate: header names the extra innate skills (an already i
 code, out = run("horse_skills.py", "T8 Type 5", "--innate", "Dark Sprint", "--training", "Artisan 7", "--odds")
 check("horse_skills --innate: a skill the horse can't learn exits 2", code == 2 and "can't learn Dark Sprint" in out, out)
 
+if QUICK:
+    print(f"quick mode: {skipped} optimizer check(s) and the horses_fast block skipped; run without --quick before "
+          "pushing a code or data change")
 print("ALL OK" if not failures else f"{failures} CHECK(S) FAILED")
 sys.exit(1 if failures else 0)
