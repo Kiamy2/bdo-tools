@@ -90,6 +90,41 @@
   "Drift: Flash",
   "Thunderfall"
  ],
+ "skill_values": {
+  "_about": "Silver value per learned skill, as listed by grumpygreen.cricket/horse-money/ (published 2021-03-16, last updated 2021-06-29; read 2026-11-29; 'S: Front Kick' there = 'S: Fore Chop'). That page uses them in a fan-made horse price formula (Elynixi's): the sum of the learned skills' values x 0.3 x tier is added to the price. Not checked in game. Caveats: the page may predate later changes to horse prices (its admin says the details have likely changed since the T1-8 price improvements), and the formula is stated there as an approximation. Skills not on the page (later skills, e.g. Mighty Leap) have no value here: unknown, not 0.",
+  "source": "https://grumpygreen.cricket/horse-money/",
+  "values": {
+   "Hind Kick": 4350,
+   "Fore Chop": 4350,
+   "Drift": 2320500,
+   "Sprint": 3315000,
+   "Start Accel": 4350,
+   "High Jump": 86400,
+   "Quick Stop": 105600,
+   "Instant Accel": 2320500,
+   "Charge": 1530000,
+   "Sideways": 3836250,
+   "Quick Back": 79200,
+   "Streak Leap": 144000,
+   "Roar": 264000,
+   "Caution": 4350,
+   "Quick Ride": 86625,
+   "S: Hind Kick": 226800,
+   "S: Fore Chop": 226800,
+   "S: Instant Accel": 10687500,
+   "S: Sideways": 10687500,
+   "Two-seater": 4972500,
+   "Courser's Spirit": 9562500,
+   "Double Jump": 13162500,
+   "S: Charge": 12150000,
+   "Dark Flame Steps": 21375000,
+   "Earth of Life": 21375000,
+   "Wings of Wind": 21375000,
+   "Wings of Freedom": 21937500,
+   "Earth of Protection": 21937500,
+   "Dark Sprint": 21937500
+  }
+ },
  "horses": {
   "Mythical Diné": {
    "tier": 10,
