@@ -1,7 +1,10 @@
 # Changelog
 
 ## 2026-11-29
-- Tests: `tests/run_all.py --quick` (under a minute): skips the horse optimizer checks (runs with `--optimize`) and the fast-engine block, says how many were skipped, prints whether the fast engine is installed. For setup checks; code and data changes still need the full suite (about 11 min), docs-only changes need no tests. `CONTRIBUTING.md` rule 1 and `AGENTS.md` updated.
+- Tests split per sub-project: `tests/test_prices.py`, `test_items.py`, `test_horses.py` (the checks as they were), each with a `COVERS` list of the files it tests and a `GROUP`; shared helpers in `tests/_harness.py`.
+- `tests/run_all.py`: every test file by default; `--changed [REF]` runs only the files the changes since the branch's upstream (or REF) need (none for docs, or for `.py` changes that leave the code unchanged once comments and docstrings are ignored; every file for a path no `COVERS` list names); `--only NAMES`; `--dry-run` (what would run, and why); `--quick` (skips the horse optimizer checks and the fast-engine block, to check a setup). Groups run in parallel (prices then items, gentle on Arsha, beside the horse tests); each file's output in a fixed order, with its time.
+- Horse optimizer checks that read only the output's format, or effects far above their margins, use smaller counts (`--precision 0.05` / `0.1`): the whole suite took 244 s before, 140 s after (one machine; Arsha's speed varies).
+- `CONTRIBUTING.md` rule 1: test with `--changed` before every push; the full run before merging into `main`; how to size checks; what to do when a number check fails after a change to the random draws. `AGENTS.md` updated.
 
 ## 2026-11-28
 - `--identify SKILL=PCT ...` (with `--training`): a simulator reading compared with every horse in the data file; lists the matches (exit 1 without one).
