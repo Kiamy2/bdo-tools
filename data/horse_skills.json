@@ -91,7 +91,7 @@
   "Thunderfall"
  ],
  "skill_values": {
-  "_about": "Silver value per learned skill, as listed by grumpygreen.cricket/horse-money/ (published 2021-03-16, last updated 2021-06-29; read 2026-11-29; 'S: Front Kick' there = 'S: Fore Chop'). That page uses them in a fan-made horse price formula (Elynixi's): the sum of the learned skills' values x 0.3 x tier is added to the price. Not checked in game. Caveats: the page may predate later changes to horse prices (its admin says the details have likely changed since the T1-8 price improvements), and the formula is stated there as an approximation. Skills not on the page (later skills, e.g. Mighty Leap) have no value here: unknown, not 0.",
+  "_about": "Silver value per learned skill, as listed by grumpygreen.cricket/horse-money/ (published 2021-03-16, last updated 2021-06-29; read 2026-11-29; 'S: Front Kick' there = 'S: Fore Chop'). That page uses them in a fan-made horse price formula (Elynixi's): the sum of the learned skills' values x 0.3 x tier is added to the price. Checked against in-game Horse Market prices in Nov 2026 (one T6, nine T8s): that formula doesn't match them (17% too high to 48% too low; refitting its two parts still leaves errors up to about 7%), so these values are not the game's current ones, or not used that way. Caveats: the page may predate later changes to horse prices (its admin says the details have likely changed since the T1-8 price improvements), and the formula is stated there as an approximation. Skills not on the page (later skills, e.g. Mighty Leap) have no value here: unknown, not 0.",
   "source": "https://grumpygreen.cricket/horse-money/",
   "values": {
    "Hind Kick": 4350,
